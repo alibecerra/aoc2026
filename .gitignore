@@ -1,0 +1,21 @@
+# Compiled binaries (day01, day02, ...) at the repo root
+/day[0-9][0-9]
+
+# macOS debug symbols
+*.dSYM/
+
+# Build artifacts
+*.o
+*.a
+*.out
+
+# Puzzle inputs (AoC asks that these not be shared publicly)
+/inputs/
+
+# macOS
+.DS_Store
+
+# Editors
+.vscode/
+.idea/
+*.swp

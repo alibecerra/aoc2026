@@ -61,16 +61,17 @@ int main(int argc, char **argv) {
   }
 
   int n;
+  int unique = 0;
   while (count < MAX_SIZE && fscanf(fp, "%d", &n) == 1) {
-
-    char key[16];
-    snprintf(key, sizeof key, "%d", n);
-
-    ht_array[count][0] = n;
-
     int location = contains(ht_array, count, n);
     if (location != -1) {
       ht_array[location][1]++;
+    } else {
+      if (unique >= ROW)
+        break;
+      ht_array[unique][0] = n;
+      ht_array[unique][1] = 1;
+      unique++;
     }
     count++;
   }
@@ -88,8 +89,21 @@ int main(int argc, char **argv) {
   }
 
   int three_nums_mult = 1;
+  int three_small_nums = 1;
+
   for (int i = count - 1; i > count - 4; i--) {
     three_nums_mult *= ht_array[i][0];
+  }
+
+  int small_counter = 0;
+  for (int i = 0; i < count; i++) {
+    if (ht_array[i][0] != 0) {
+      three_small_nums *= ht_array[i][0];
+      if (small_counter == 2) {
+        printf("small nums is: %d\n", three_small_nums);
+      }
+      small_counter++;
+    }
   }
   printf("three big is %d\n", three_nums_mult);
 

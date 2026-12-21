@@ -11,7 +11,8 @@
 
 # Puzzle inputs (AoC asks that these not be shared publicly)
 /inputs/
-
+/claude/
+/build/
 # macOS
 .DS_Store
 

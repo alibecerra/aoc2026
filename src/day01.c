@@ -6,13 +6,8 @@
 #include <stdlib.h>
 
 #define MAX_SIZE 2500
-#define ROW 6000
+#define ROW 5000
 #define COLS 2
-
-void exit_nomem(void) {
-  fprintf(stderr, "out of memory\n");
-  exit(1);
-}
 
 int contains(int arr[ROW][COLS], int size, int target) {
   for (int i = 0; i < size; i++) {
